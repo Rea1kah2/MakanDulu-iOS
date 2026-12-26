@@ -13,7 +13,7 @@ concurrency:
 jobs:
   lint:
     name: Code Style (SwiftLint)
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -85,7 +85,7 @@ jobs:
 
   build-and-test:
     name: Build, XCTest & Code Coverage
-    runs-on: macos-14
+    runs-on: macos-latest
     needs: [ lint, security ]
     steps:
       - name: Checkout repository
