@@ -1,0 +1,11 @@
+.DS_Store
+DerivedData/
+.build/
+**/.build/
+**/.swiftpm/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+TestResults.xcresult/
+*.zip

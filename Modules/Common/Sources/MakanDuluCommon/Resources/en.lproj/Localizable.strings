@@ -1,0 +1,127 @@
+/* Tab Bar */
+"tab.home" = "Home";
+"tab.search" = "Search";
+"tab.favorite" = "Favorites";
+"tab.about" = "About";
+
+/* Common Actions & States */
+"common.all" = "All";
+"common.cancel" = "Cancel";
+"common.clear" = "Clear";
+"common.retry" = "Try Again";
+"common.understood" = "Got It";
+"common.loading.restaurants" = "Loading restaurants";
+"common.loading.detail" = "Loading restaurant details";
+"common.error.title" = "Unable to Load";
+"common.rating.accessibility" = "Rating %@ out of 5";
+
+/* Errors */
+"error.network_unavailable" = "Internet connection seems unstable. Check your network and try again.";
+"error.invalid_url" = "The service address is invalid.";
+"error.decoding_failed" = "The server response could not be processed.";
+"error.server" = "The server encountered an issue.";
+"error.empty_input" = "Input cannot be empty.";
+"error.database" = "Failed to save local data.";
+"error.unknown" = "An unexpected error occurred.";
+
+/* Home */
+"home.title" = "MakanDulu";
+"home.offline_banner" = "Offline mode. Showing saved restaurants.";
+"home.filter.city.accessibility" = "Filter city %@";
+"home.filter.rating.title" = "Minimum Rating";
+"home.filter.rating.all" = "All";
+"home.filter.rating.four_plus" = "4.0+";
+"home.filter.rating.four_half_plus" = "4.5+";
+"home.sort.label" = "Sort";
+"home.sort.accessibility" = "Sort restaurants";
+"home.sort.recommended" = "Recommended";
+"home.sort.highest_rating" = "Highest Rating";
+"home.sort.name_ascending" = "Name A-Z";
+"home.empty.title" = "No Restaurants Found";
+"home.empty.message" = "Try adjusting the city or minimum rating filter to see more places.";
+"home.empty.action" = "Reset Filters";
+
+/* Search */
+"search.title" = "Search";
+"search.prompt" = "Search name, city, or menu...";
+"search.recent.title" = "Recent Searches";
+"search.suggestions.title" = "Quick Suggestions";
+"search.suggestion.accessibility" = "Search %@";
+"search.idle.title" = "Where are we eating today?";
+"search.idle.message" = "Type a restaurant name, city, or favorite dish. Results appear automatically.";
+"search.empty.title" = "No Matches";
+"search.empty.message" = "No restaurants matched \"%@\".";
+"search.empty.action" = "Clear Search";
+
+/* Detail */
+"detail.title" = "Restaurant Details";
+"detail.favorite.add" = "Add to favorites";
+"detail.favorite.remove" = "Remove from favorites";
+"detail.favorite.error_title" = "Unable to Update Favorite";
+"detail.share.label" = "Share";
+"detail.share.template" = "Check out %@ in %@ (Rating %@)! %@";
+"detail.empty.title" = "Details Unavailable";
+"detail.empty.message" = "This restaurant's information is currently unavailable.";
+"detail.section.about" = "About Restaurant";
+"detail.description.fallback" = "Description is not available yet.";
+"detail.section.foods" = "Food Menu";
+"detail.section.drinks" = "Drink Menu";
+"detail.section.reviews" = "Customer Reviews";
+"detail.reviews.empty" = "No reviews yet. Be the first to share your experience.";
+"detail.review.write" = "Write a Review";
+
+/* Add Review Sheet */
+"review.title" = "Write a Review";
+"review.header" = "Reviewing %@";
+"review.name.section" = "Full Name";
+"review.name.placeholder" = "Enter your name";
+"review.name.hint" = "Minimum 2 characters.";
+"review.name.validation" = "Name must contain at least 2 characters.";
+"review.body.section" = "Your Review";
+"review.body.hint" = "Share your experience in at least 5 characters.";
+"review.body.validation" = "Review must contain at least 5 characters.";
+"review.submit" = "Submit Review";
+"review.submitting" = "Submitting...";
+
+/* Favorite */
+"favorite.title" = "Favorites";
+"favorite.empty.title" = "No Favorite Restaurants Yet";
+"favorite.empty.message" = "Save restaurants you want to try using the heart icon on the detail page.";
+"favorite.empty.action" = "Explore Restaurants";
+"favorite.delete" = "Delete";
+"favorite.error_title" = "Unable to Remove Favorite";
+
+/* About */
+"about.title" = "About";
+"about.edit" = "Edit";
+"about.photo.accessibility" = "Photo of %@";
+"about.section.language" = "App Language";
+"about.language.indonesian" = "Indonesia";
+"about.language.english" = "English";
+"about.section.connect" = "Connect";
+"about.connect.email" = "Email";
+"about.connect.github" = "GitHub";
+"about.connect.linkedin" = "LinkedIn";
+"about.section.app_info" = "App Info";
+"about.app_info.name" = "App Name";
+"about.app_info.version" = "Version";
+"about.app_info.source" = "Data Source";
+
+/* Edit Profile Sheet */
+"profile.edit.title" = "Edit Profile";
+"profile.section.identity" = "Primary Identity";
+"profile.name.placeholder" = "Full Name";
+"profile.role.placeholder" = "Role";
+"profile.name.hint" = "Full name cannot be empty.";
+"profile.name.validation" = "Full name cannot be empty.";
+"profile.role.validation" = "Role cannot be empty.";
+"profile.email.validation" = "Enter a valid email address.";
+"profile.section.bio" = "Short Bio";
+"profile.section.links" = "Contact Links";
+"profile.email.placeholder" = "Email";
+"profile.github.placeholder" = "GitHub URL";
+"profile.linkedin.placeholder" = "LinkedIn URL";
+"profile.save" = "Save Changes";
+"profile.reset" = "Reset to Default";
+"profile.reset.confirm_title" = "Restore default profile?";
+"profile.reset.confirm_message" = "Your saved profile edits will be replaced with the default profile.";

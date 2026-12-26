@@ -1,0 +1,127 @@
+/* Tab Bar */
+"tab.home" = "Home";
+"tab.search" = "Cari";
+"tab.favorite" = "Favorit";
+"tab.about" = "Tentang";
+
+/* Common Actions & States */
+"common.all" = "Semua";
+"common.cancel" = "Batal";
+"common.clear" = "Hapus";
+"common.retry" = "Coba Lagi";
+"common.understood" = "Mengerti";
+"common.loading.restaurants" = "Sedang memuat daftar restoran";
+"common.loading.detail" = "Sedang memuat detail restoran";
+"common.error.title" = "Belum Berhasil Memuat";
+"common.rating.accessibility" = "Rating %@ dari 5";
+
+/* Errors */
+"error.network_unavailable" = "Koneksi internet sedang bermasalah. Periksa jaringanmu lalu coba lagi.";
+"error.invalid_url" = "Alamat layanan tidak valid.";
+"error.decoding_failed" = "Format data dari server belum dapat diproses.";
+"error.server" = "Terjadi gangguan pada server.";
+"error.empty_input" = "Input tidak boleh kosong.";
+"error.database" = "Gagal menyimpan data lokal.";
+"error.unknown" = "Terjadi kesalahan yang tidak terduga.";
+
+/* Home */
+"home.title" = "MakanDulu";
+"home.offline_banner" = "Mode offline. Menampilkan daftar restoran tersimpan.";
+"home.filter.city.accessibility" = "Filter kota %@";
+"home.filter.rating.title" = "Rating Minimal";
+"home.filter.rating.all" = "Semua";
+"home.filter.rating.four_plus" = "4.0+";
+"home.filter.rating.four_half_plus" = "4.5+";
+"home.sort.label" = "Urutkan";
+"home.sort.accessibility" = "Urutkan daftar restoran";
+"home.sort.recommended" = "Rekomendasi";
+"home.sort.highest_rating" = "Rating Tertinggi";
+"home.sort.name_ascending" = "Nama A-Z";
+"home.empty.title" = "Belum Ada Restoran";
+"home.empty.message" = "Coba ubah filter kota atau rating minimal untuk melihat restoran lain.";
+"home.empty.action" = "Reset Filter";
+
+/* Search */
+"search.title" = "Cari Restoran";
+"search.prompt" = "Cari nama, kota, atau menu...";
+"search.recent.title" = "Riwayat Pencarian";
+"search.suggestions.title" = "Saran Pencarian Cepat";
+"search.suggestion.accessibility" = "Cari %@";
+"search.idle.title" = "Mau makan di mana hari ini?";
+"search.idle.message" = "Ketik nama restoran, kota, atau menu favoritmu. Hasil muncul otomatis saat mengetik.";
+"search.empty.title" = "Tidak Ditemukan";
+"search.empty.message" = "Belum ada restoran yang cocok untuk \"%@\".";
+"search.empty.action" = "Hapus Pencarian";
+
+/* Detail */
+"detail.title" = "Detail Restoran";
+"detail.favorite.add" = "Simpan ke favorit";
+"detail.favorite.remove" = "Hapus dari favorit";
+"detail.favorite.error_title" = "Gagal Memperbarui Favorit";
+"detail.share.label" = "Bagikan";
+"detail.share.template" = "Cek %@ di %@ (Rating %@)! %@";
+"detail.empty.title" = "Detail Tidak Ditemukan";
+"detail.empty.message" = "Informasi restoran ini sedang tidak tersedia.";
+"detail.section.about" = "Tentang Restoran";
+"detail.description.fallback" = "Deskripsi belum tersedia.";
+"detail.section.foods" = "Menu Makanan";
+"detail.section.drinks" = "Menu Minuman";
+"detail.section.reviews" = "Ulasan Pelanggan";
+"detail.reviews.empty" = "Belum ada ulasan. Jadilah yang pertama berbagi pengalaman.";
+"detail.review.write" = "Tulis Ulasan";
+
+/* Add Review Sheet */
+"review.title" = "Tulis Ulasan";
+"review.header" = "Mengulas %@";
+"review.name.section" = "Nama Lengkap";
+"review.name.placeholder" = "Masukkan namamu";
+"review.name.hint" = "Minimal 2 karakter.";
+"review.name.validation" = "Nama harus terdiri dari minimal 2 karakter.";
+"review.body.section" = "Ulasan Kamu";
+"review.body.hint" = "Ceritakan pengalamanmu minimal 5 karakter.";
+"review.body.validation" = "Ulasan harus terdiri dari minimal 5 karakter.";
+"review.submit" = "Kirim Ulasan";
+"review.submitting" = "Mengirim...";
+
+/* Favorite */
+"favorite.title" = "Favorit";
+"favorite.empty.title" = "Belum Ada Restoran Favorit";
+"favorite.empty.message" = "Simpan tempat makan incaranmu lewat ikon hati di halaman detail.";
+"favorite.empty.action" = "Jelajahi Restoran";
+"favorite.delete" = "Hapus";
+"favorite.error_title" = "Gagal Menghapus Favorit";
+
+/* About */
+"about.title" = "Tentang";
+"about.edit" = "Edit";
+"about.photo.accessibility" = "Foto asli %@";
+"about.section.language" = "Bahasa Aplikasi";
+"about.language.indonesian" = "Indonesia";
+"about.language.english" = "English";
+"about.section.connect" = "Terhubung";
+"about.connect.email" = "Email";
+"about.connect.github" = "GitHub";
+"about.connect.linkedin" = "LinkedIn";
+"about.section.app_info" = "Info Aplikasi";
+"about.app_info.name" = "Nama Aplikasi";
+"about.app_info.version" = "Versi";
+"about.app_info.source" = "Sumber Data";
+
+/* Edit Profile Sheet */
+"profile.edit.title" = "Edit Profil";
+"profile.section.identity" = "Identitas Utama";
+"profile.name.placeholder" = "Nama Lengkap";
+"profile.role.placeholder" = "Peran";
+"profile.name.hint" = "Nama lengkap tidak boleh kosong.";
+"profile.name.validation" = "Nama lengkap tidak boleh kosong.";
+"profile.role.validation" = "Peran tidak boleh kosong.";
+"profile.email.validation" = "Masukkan alamat email yang valid.";
+"profile.section.bio" = "Bio Singkat";
+"profile.section.links" = "Tautan Kontak";
+"profile.email.placeholder" = "Email";
+"profile.github.placeholder" = "URL GitHub";
+"profile.linkedin.placeholder" = "URL LinkedIn";
+"profile.save" = "Simpan Perubahan";
+"profile.reset" = "Reset ke Default";
+"profile.reset.confirm_title" = "Kembalikan profil ke data awal?";
+"profile.reset.confirm_message" = "Perubahan biodata yang kamu simpan akan diganti kembali dengan profil default.";

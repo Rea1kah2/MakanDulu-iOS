@@ -1,0 +1,164 @@
+name: MakanDulu iOS CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Code Style (SwiftLint)
+    runs-on: macos-14
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure SwiftLint is installed and run strict check
+        run: |
+          if ! command -v swiftlint >/dev/null 2>&1; then
+            brew install swiftlint
+          fi
+          swiftlint version
+          swiftlint lint --strict --config .swiftlint.yml
+
+  security:
+    name: Security & Architecture Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check forbidden files & local Core duplication
+        run: |
+          echo "Checking .h and .docc files inside Modules..."
+          if find Modules -type f \( -name "*.h" -o -name "*.docc" \) | grep -q .; then
+            echo "ERROR: Found Objective-C header or .docc file in Modules/"
+            find Modules -type f \( -name "*.h" -o -name "*.docc" \)
+            exit 1
+          fi
+          echo "Checking local MakanDuluCore copy..."
+          if [ -d "Modules/MakanDuluCore" ] || [ -d "MakanDuluCore" ]; then
+            echo "ERROR: Local MakanDuluCore directory must be removed after publishing!"
+            exit 1
+          fi
+          echo "OK: Clean module structure."
+
+      - name: Check Domain layer isolation (no API host URLs)
+        run: |
+          if grep -rn "restaurant-api.dicoding.dev" Modules/Restaurant/Sources/RestaurantModule/Domain/; then
+            echo "ERROR: API URL found inside Domain Layer!"
+            exit 1
+          fi
+          echo "OK: Domain layer is free of API host URLs."
+
+      - name: Static security & vulnerability scan
+        run: |
+          echo "Scanning for potential hardcoded secrets..."
+          if grep -rnE "(ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|api_?key\s*=\s*\"[^\"]{10,}\")" MakanDulu Modules; then
+            echo "ERROR: Potential hardcoded secret detected!"
+            exit 1
+          fi
+          echo "Scanning for unsafe force casts / force tries..."
+          if grep -rnE "(^|[^a-zA-Z0-9_])(as!|try!)" MakanDulu Modules --include="*.swift"; then
+            echo "ERROR: Unsafe force cast or force try detected!"
+            exit 1
+          fi
+          echo "Scanning for insecure http:// endpoints..."
+          if grep -rnE "http://[a-zA-Z0-9]" MakanDulu Modules --include="*.swift"; then
+            echo "ERROR: Insecure http:// URL detected!"
+            exit 1
+          fi
+          echo "Verifying remote MakanDuluCore HTTPS pin in Package.resolved..."
+          if [ -f "MakanDulu.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved" ]; then
+            grep -q "https://github.com/Rea1kah2/MakanDuluCore.git" \
+              "MakanDulu.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+            echo "OK: Remote MakanDuluCore pin verified."
+          else
+            echo "ERROR: Package.resolved missing!"
+            exit 1
+          fi
+
+  build-and-test:
+    name: Build, XCTest & Code Coverage
+    runs-on: macos-14
+    needs: [ lint, security ]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Resolve Swift Package dependencies
+        run: |
+          xcodebuild -resolvePackageDependencies \
+            -project MakanDulu.xcodeproj \
+            -scheme MakanDulu
+
+      - name: Select available iPhone Simulator
+        id: sim
+        run: |
+          SIM_UDID=$(python3 -c '
+          import json, subprocess, sys
+          data = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "-j"]))
+          candidates = []
+          for runtime, devices in data.get("devices", {}).items():
+              if "iOS" not in runtime:
+                  continue
+              for d in devices:
+                  if d.get("isAvailable") and d.get("name", "").startswith("iPhone"):
+                      candidates.append((runtime, d["name"], d["udid"]))
+          candidates.sort(reverse=True)
+          if not candidates:
+              sys.exit("No available iPhone simulator found")
+          print(candidates[0][2])
+          print(f"Selected simulator: {candidates[0][1]} ({candidates[0][0]})", file=sys.stderr)
+          ')
+          echo "udid=$SIM_UDID" >> "$GITHUB_OUTPUT"
+
+      - name: Build & Run XCTest with Code Coverage
+        run: |
+          xcodebuild test \
+            -project MakanDulu.xcodeproj \
+            -scheme MakanDulu \
+            -destination "id=${{ steps.sim.outputs.udid }}" \
+            -enableCodeCoverage YES \
+            -resultBundlePath TestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Generate Code Coverage Summary
+        if: always() && hashFiles('TestResults.xcresult') != ''
+        run: |
+          xcrun xccov view --report --json TestResults.xcresult > coverage.json
+          python3 -c '
+          import json
+          with open("coverage.json") as f:
+              data = json.load(f)
+          lines = ["## Code Coverage Report", "", "| Target | Coverage | Covered Lines | Executable Lines |", "| :--- | :---: | :---: | :---: |"]
+          overall = data.get("lineCoverage", 0) * 100
+          for t in data.get("targets", []):
+              name = t.get("name", "")
+              if name.endswith(".xctest"):
+                  continue
+              cov = t.get("lineCoverage", 0) * 100
+              lines.append(f"| `{name}` | **{cov:.1f}%** | {t.get(\"coveredLines\", 0)} | {t.get(\"executableLines\", 0)} |")
+          lines.append(f"| **Overall** | **{overall:.1f}%** | {data.get(\"coveredLines\", 0)} | {data.get(\"executableLines\", 0)} |")
+          summary = "\n".join(lines) + "\n"
+          print(summary)
+          with open(r"${{ runner.temp }}/cov_summary.md", "w") as out:
+              out.write(summary)
+          '
+          cat "${{ runner.temp }}/cov_summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload xcresult artifact
+        if: always() && hashFiles('TestResults.xcresult') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: TestResults-xcresult
+          path: TestResults.xcresult
+          retention-days: 14

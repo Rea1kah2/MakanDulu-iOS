@@ -1,0 +1,606 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5D594998DAF862A3A7E76D4F /* MakanDuluApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C67CFD793FCDB0948A7E34CD /* MakanDuluApp.swift */; };
+		A2A346454B52A5FA5DA57E35 /* Injection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45C351A3A76BA6F67CBB9E4D /* Injection.swift */; };
+		824C23A9B37D47F3CE7D4F32 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8276FE240962903A6E5B574F /* RootTabView.swift */; };
+		8133C44FAF6915BA4495F49E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1AE31C36936A0A2321BD9C35 /* Assets.xcassets */; };
+		15BCE812AFCCCA43BCCECC6C /* AppContainerDITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 886E50D69FEF79C5CA36E226 /* AppContainerDITests.swift */; };
+		8631DB03A7F83164C371C3E3 /* MakanDuluCore in Frameworks */ = {isa = PBXBuildFile; productRef = B12CC4817ADB2DDD6DAC7697 /* MakanDuluCore */; };
+		69C069AB81D0D816010B8707 /* Swinject in Frameworks */ = {isa = PBXBuildFile; productRef = 97E0329C7323542652C47CA3 /* Swinject */; };
+		419FE469AA7B77B0053A6A27 /* MakanDuluCommon in Frameworks */ = {isa = PBXBuildFile; productRef = 1AAAEA5A4F820E0853CDCCC7 /* MakanDuluCommon */; };
+		2B2645259864581ED7AF974B /* RestaurantModule in Frameworks */ = {isa = PBXBuildFile; productRef = AB6A01783CC6ECB9CDC59748 /* RestaurantModule */; };
+		C59D8EDDD191B0587E43047E /* HomeFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 89276DD3FB6876E84CE77E94 /* HomeFeature */; };
+		3E8F0AC257E4BEC888BD25AA /* SearchFeature in Frameworks */ = {isa = PBXBuildFile; productRef = E45F72AA0788C432050FC991 /* SearchFeature */; };
+		16BCAB0A433C1AE0726DD436 /* DetailFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 48CFEB119CA964F376738D11 /* DetailFeature */; };
+		BDB207F35F05821B1781F3E4 /* FavoriteFeature in Frameworks */ = {isa = PBXBuildFile; productRef = E7792D645C3CDB3E7DE431F9 /* FavoriteFeature */; };
+		7A6ECBE6109051628C79D9F2 /* AboutFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 13A01B893CC9FCE535FF7008 /* AboutFeature */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C02C406ED4BCDDA3239B978C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 293B8AD979855CD98B7CFFC3 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 42E3FAD7914681EB73832A89;
+			remoteInfo = MakanDulu;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		2D40E383B4EE82A5107A02B0 /* MakanDulu.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MakanDulu.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		025706851425413B45CD19EC /* MakanDuluTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MakanDuluTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C67CFD793FCDB0948A7E34CD /* MakanDuluApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MakanDuluApp.swift; sourceTree = "<group>"; };
+		45C351A3A76BA6F67CBB9E4D /* Injection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Injection.swift; sourceTree = "<group>"; };
+		8276FE240962903A6E5B574F /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		1AE31C36936A0A2321BD9C35 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		886E50D69FEF79C5CA36E226 /* AppContainerDITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppContainerDITests.swift; sourceTree = "<group>"; };
+		4C13230AF37263A8771FA279 /* Common */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Common; sourceTree = "<group>"; };
+		E19851C1C2A36709ED260589 /* Restaurant */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Restaurant; sourceTree = "<group>"; };
+		450C15353B67321978944693 /* Home */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Home; sourceTree = "<group>"; };
+		D3FE2832E7F085AA87DFB091 /* Search */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Search; sourceTree = "<group>"; };
+		D3B673914FEBC683C4874439 /* Detail */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Detail; sourceTree = "<group>"; };
+		548E668CAA0536C523382DE2 /* Favorite */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Favorite; sourceTree = "<group>"; };
+		9D5CF83C5E931F1781FC54EA /* About */ = {isa = PBXFileReference; lastKnownFileType = folder; path = About; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CFB93BEF0A6DDFF261962CDB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8631DB03A7F83164C371C3E3 /* MakanDuluCore in Frameworks */,
+				69C069AB81D0D816010B8707 /* Swinject in Frameworks */,
+				419FE469AA7B77B0053A6A27 /* MakanDuluCommon in Frameworks */,
+				2B2645259864581ED7AF974B /* RestaurantModule in Frameworks */,
+				C59D8EDDD191B0587E43047E /* HomeFeature in Frameworks */,
+				3E8F0AC257E4BEC888BD25AA /* SearchFeature in Frameworks */,
+				16BCAB0A433C1AE0726DD436 /* DetailFeature in Frameworks */,
+				BDB207F35F05821B1781F3E4 /* FavoriteFeature in Frameworks */,
+				7A6ECBE6109051628C79D9F2 /* AboutFeature in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1875056852147DF22FD20184 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		9D0F8F6D2709E354B007F475 = {
+			isa = PBXGroup;
+			children = (
+				60EC5FC08981FE44AE7AFC6B /* MakanDulu */,
+				3B00A595A46CB99EF8C62A54 /* MakanDuluTests */,
+				E139FB83E23A9A0485A0D059 /* Modules */,
+				D0E72E68B8A48084EE535660 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		E139FB83E23A9A0485A0D059 /* Modules */ = {
+			isa = PBXGroup;
+			children = (
+				4C13230AF37263A8771FA279 /* Common */,
+				E19851C1C2A36709ED260589 /* Restaurant */,
+				450C15353B67321978944693 /* Home */,
+				D3FE2832E7F085AA87DFB091 /* Search */,
+				D3B673914FEBC683C4874439 /* Detail */,
+				548E668CAA0536C523382DE2 /* Favorite */,
+				9D5CF83C5E931F1781FC54EA /* About */,
+			);
+			path = Modules;
+			sourceTree = "<group>";
+		};
+		D0E72E68B8A48084EE535660 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2D40E383B4EE82A5107A02B0 /* MakanDulu.app */,
+				025706851425413B45CD19EC /* MakanDuluTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2DDFF78E9BDF36C16A8AB101 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				C67CFD793FCDB0948A7E34CD /* MakanDuluApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		197572FB266DEC841BC0E150 /* DI */ = {
+			isa = PBXGroup;
+			children = (
+				45C351A3A76BA6F67CBB9E4D /* Injection.swift */,
+			);
+			path = DI;
+			sourceTree = "<group>";
+		};
+		6168FBFD9CE2F692CA290326 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				197572FB266DEC841BC0E150 /* DI */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		9C226D7A6FB54BD8C4C50F27 /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				8276FE240962903A6E5B574F /* RootTabView.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		4C322775A5F6D32C02DE8779 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				9C226D7A6FB54BD8C4C50F27 /* Navigation */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		49917686472935529AE56BBE /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				1AE31C36936A0A2321BD9C35 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		60EC5FC08981FE44AE7AFC6B /* MakanDulu */ = {
+			isa = PBXGroup;
+			children = (
+				2DDFF78E9BDF36C16A8AB101 /* App */,
+				6168FBFD9CE2F692CA290326 /* Core */,
+				4C322775A5F6D32C02DE8779 /* Presentation */,
+				49917686472935529AE56BBE /* Resources */,
+			);
+			path = MakanDulu;
+			sourceTree = "<group>";
+		};
+		3B00A595A46CB99EF8C62A54 /* MakanDuluTests */ = {
+			isa = PBXGroup;
+			children = (
+				886E50D69FEF79C5CA36E226 /* AppContainerDITests.swift */,
+			);
+			path = MakanDuluTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		42E3FAD7914681EB73832A89 /* MakanDulu */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A4E3C68AC5839FCD7766A61E /* Build configuration list for PBXNativeTarget "MakanDulu" */;
+			buildPhases = (
+				153A15501B6B8C1CF380A966 /* Sources */,
+				CFB93BEF0A6DDFF261962CDB /* Frameworks */,
+				8A94FC21A397F4D1CFDA0851 /* Resources */,
+				3CBE4B164C215F95C75B4934 /* SwiftLint (Optional) */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MakanDulu;
+			packageProductDependencies = (
+				B12CC4817ADB2DDD6DAC7697 /* MakanDuluCore */,
+				97E0329C7323542652C47CA3 /* Swinject */,
+				1AAAEA5A4F820E0853CDCCC7 /* MakanDuluCommon */,
+				AB6A01783CC6ECB9CDC59748 /* RestaurantModule */,
+				89276DD3FB6876E84CE77E94 /* HomeFeature */,
+				E45F72AA0788C432050FC991 /* SearchFeature */,
+				48CFEB119CA964F376738D11 /* DetailFeature */,
+				E7792D645C3CDB3E7DE431F9 /* FavoriteFeature */,
+				13A01B893CC9FCE535FF7008 /* AboutFeature */,
+			);
+			productName = MakanDulu;
+			productReference = 2D40E383B4EE82A5107A02B0 /* MakanDulu.app */;
+			productType = "com.apple.product-type.application";
+		};
+		1B0034A4BBA5AAC86F245589 /* MakanDuluTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 78A4A1000BBEC8AC3FD1D30F /* Build configuration list for PBXNativeTarget "MakanDuluTests" */;
+			buildPhases = (
+				7DE3C2B28B36AF434E108EA1 /* Sources */,
+				1875056852147DF22FD20184 /* Frameworks */,
+				1EBF60574CA798345621BECD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A0F8CF610AA65E8FBC20E176 /* PBXTargetDependency */,
+			);
+			name = MakanDuluTests;
+			productName = MakanDuluTests;
+			productReference = 025706851425413B45CD19EC /* MakanDuluTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		293B8AD979855CD98B7CFFC3 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1420;
+				LastUpgradeCheck = 1420;
+				TargetAttributes = {
+					42E3FAD7914681EB73832A89 = {
+						CreatedOnToolsVersion = 14.2;
+					};
+					1B0034A4BBA5AAC86F245589 = {
+						CreatedOnToolsVersion = 14.2;
+						TestTargetID = 42E3FAD7914681EB73832A89;
+					};
+				};
+			};
+			buildConfigurationList = 55516DE8AA0E79309AFDEA6D /* Build configuration list for PBXProject "MakanDulu" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = id;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				id,
+				Base,
+			);
+			mainGroup = 9D0F8F6D2709E354B007F475;
+			packageReferences = (
+				212DDD1AC3096DF02E7AE3D0 /* XCRemoteSwiftPackageReference "MakanDuluCore" */,
+				7632CC26BDB6EBA5E584124B /* XCRemoteSwiftPackageReference "Swinject" */,
+			);
+			productRefGroup = D0E72E68B8A48084EE535660 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				42E3FAD7914681EB73832A89 /* MakanDulu */,
+				1B0034A4BBA5AAC86F245589 /* MakanDuluTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8A94FC21A397F4D1CFDA0851 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8133C44FAF6915BA4495F49E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1EBF60574CA798345621BECD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		3CBE4B164C215F95C75B4934 /* SwiftLint (Optional) */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+			);
+			name = "SwiftLint (Optional)";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "if which swiftlint >/dev/null 2>&1; then\n  swiftlint lint --config \"${SRCROOT}/.swiftlint.yml\"\nelse\n  echo \"warning: SwiftLint tidak terpasang di mesin ini; pemeriksaan dilewati.\"\nfi\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		153A15501B6B8C1CF380A966 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5D594998DAF862A3A7E76D4F /* MakanDuluApp.swift in Sources */,
+				A2A346454B52A5FA5DA57E35 /* Injection.swift in Sources */,
+				824C23A9B37D47F3CE7D4F32 /* RootTabView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7DE3C2B28B36AF434E108EA1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				15BCE812AFCCCA43BCCECC6C /* AppContainerDITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A0F8CF610AA65E8FBC20E176 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 42E3FAD7914681EB73832A89 /* MakanDulu */;
+			targetProxy = C02C406ED4BCDDA3239B978C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		265E2A20AB15AD166ACD5C81 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		2B0CAC7B359C4C0E32D632F6 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		5F26CDDF7ED7D79396935978 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MakanDulu;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.arielafriza.MakanDulu;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8202892A54E9186A9E203DFD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = MakanDulu;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.arielafriza.MakanDulu;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7EE6AF573E680E9AE90B95D7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 2.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.arielafriza.MakanDuluTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MakanDulu.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MakanDulu";
+			};
+			name = Debug;
+		};
+		E8B062978C617C8EDD4F1BAE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 2.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.arielafriza.MakanDuluTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MakanDulu.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MakanDulu";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		55516DE8AA0E79309AFDEA6D /* Build configuration list for PBXProject "MakanDulu" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				265E2A20AB15AD166ACD5C81 /* Debug */,
+				2B0CAC7B359C4C0E32D632F6 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A4E3C68AC5839FCD7766A61E /* Build configuration list for PBXNativeTarget "MakanDulu" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5F26CDDF7ED7D79396935978 /* Debug */,
+				8202892A54E9186A9E203DFD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		78A4A1000BBEC8AC3FD1D30F /* Build configuration list for PBXNativeTarget "MakanDuluTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7EE6AF573E680E9AE90B95D7 /* Debug */,
+				E8B062978C617C8EDD4F1BAE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		212DDD1AC3096DF02E7AE3D0 /* XCRemoteSwiftPackageReference "MakanDuluCore" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Rea1kah2/MakanDuluCore.git";
+			requirement = {
+				kind = exactVersion;
+				version = 1.0.0;
+			};
+		};
+		7632CC26BDB6EBA5E584124B /* XCRemoteSwiftPackageReference "Swinject" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Swinject/Swinject.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.8.4;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		B12CC4817ADB2DDD6DAC7697 /* MakanDuluCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 212DDD1AC3096DF02E7AE3D0 /* XCRemoteSwiftPackageReference "MakanDuluCore" */;
+			productName = MakanDuluCore;
+		};
+		97E0329C7323542652C47CA3 /* Swinject */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7632CC26BDB6EBA5E584124B /* XCRemoteSwiftPackageReference "Swinject" */;
+			productName = Swinject;
+		};
+		1AAAEA5A4F820E0853CDCCC7 /* MakanDuluCommon */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MakanDuluCommon;
+		};
+		AB6A01783CC6ECB9CDC59748 /* RestaurantModule */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RestaurantModule;
+		};
+		89276DD3FB6876E84CE77E94 /* HomeFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = HomeFeature;
+		};
+		E45F72AA0788C432050FC991 /* SearchFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SearchFeature;
+		};
+		48CFEB119CA964F376738D11 /* DetailFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DetailFeature;
+		};
+		E7792D645C3CDB3E7DE431F9 /* FavoriteFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FavoriteFeature;
+		};
+		13A01B893CC9FCE535FF7008 /* AboutFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AboutFeature;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 293B8AD979855CD98B7CFFC3 /* Project object */;
+}

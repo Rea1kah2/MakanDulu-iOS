@@ -1,0 +1,68 @@
+included:
+  - MakanDulu
+  - MakanDuluTests
+  - Modules/Common/Sources
+  - Modules/Common/Tests
+  - Modules/Restaurant/Sources
+  - Modules/Restaurant/Tests
+  - Modules/Home/Sources
+  - Modules/Home/Tests
+  - Modules/Search/Sources
+  - Modules/Search/Tests
+  - Modules/Detail/Sources
+  - Modules/Detail/Tests
+  - Modules/Favorite/Sources
+  - Modules/Favorite/Tests
+  - Modules/About/Sources
+  - Modules/About/Tests
+
+excluded:
+  - .build
+  - DerivedData
+  - Packages
+  - Modules/Common/.build
+  - Modules/Restaurant/.build
+  - Modules/Home/.build
+  - Modules/Search/.build
+  - Modules/Detail/.build
+  - Modules/Favorite/.build
+  - Modules/About/.build
+
+opt_in_rules:
+  - empty_count
+  - explicit_init
+  - force_unwrapping
+  - overridden_super_call
+  - redundant_nil_coalescing
+  - sorted_imports
+
+line_length:
+  warning: 120
+  error: 140
+  ignores_urls: true
+  ignores_comments: true
+
+identifier_name:
+  min_length:
+    warning: 2
+  excluded:
+    - id
+    - x
+    - y
+    - db
+    - vm
+
+function_body_length:
+  warning: 60
+  error: 80
+
+type_body_length:
+  warning: 300
+  error: 400
+
+file_length:
+  warning: 450
+  error: 600
+
+nesting:
+  type_level: 2
