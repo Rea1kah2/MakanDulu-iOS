@@ -5,27 +5,13 @@ on:
     branches: [ main ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  lint:
-    name: Code Style (SwiftLint)
-    runs-on: macos-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Ensure SwiftLint is installed and run strict check
-        run: |
-          if ! command -v swiftlint >/dev/null 2>&1; then
-            brew install swiftlint
-          fi
-          swiftlint version
-          swiftlint lint --strict --config .swiftlint.yml
-
   security:
     name: Security & Architecture Audit
     runs-on: ubuntu-latest
@@ -83,13 +69,20 @@ jobs:
             exit 1
           fi
 
-  build-and-test:
-    name: Build, XCTest & Code Coverage
+  build-lint-and-test:
+    name: SwiftLint, Build, XCTest & Coverage
     runs-on: macos-latest
-    needs: [ lint, security ]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Ensure SwiftLint is installed and run strict check
+        run: |
+          if ! command -v swiftlint >/dev/null 2>&1; then
+            brew install swiftlint
+          fi
+          swiftlint version
+          swiftlint lint --strict --config .swiftlint.yml
 
       - name: Show Xcode version
         run: xcodebuild -version
@@ -132,33 +125,48 @@ jobs:
             CODE_SIGNING_ALLOWED=NO
 
       - name: Generate Code Coverage Summary
-        if: always() && hashFiles('TestResults.xcresult') != ''
+        if: always()
         run: |
-          xcrun xccov view --report --json TestResults.xcresult > coverage.json
-          python3 -c '
-          import json
+          if [ -d "TestResults.xcresult" ]; then
+            xcrun xccov view --report --json TestResults.xcresult > coverage.json
+            python3 - <<'EOF'
+          import json, os
+
           with open("coverage.json") as f:
               data = json.load(f)
-          lines = ["## Code Coverage Report", "", "| Target | Coverage | Covered Lines | Executable Lines |", "| :--- | :---: | :---: | :---: |"]
+
+          lines = [
+              "## Code Coverage Report",
+              "",
+              "| Target | Coverage | Covered Lines | Executable Lines |",
+              "| :--- | :---: | :---: | :---: |",
+          ]
           overall = data.get("lineCoverage", 0) * 100
           for t in data.get("targets", []):
               name = t.get("name", "")
               if name.endswith(".xctest"):
                   continue
               cov = t.get("lineCoverage", 0) * 100
-              lines.append(f"| `{name}` | **{cov:.1f}%** | {t.get(\"coveredLines\", 0)} | {t.get(\"executableLines\", 0)} |")
-          lines.append(f"| **Overall** | **{overall:.1f}%** | {data.get(\"coveredLines\", 0)} | {data.get(\"executableLines\", 0)} |")
+              covered = t.get("coveredLines", 0)
+              executable = t.get("executableLines", 0)
+              lines.append(f"| `{name}` | **{cov:.1f}%** | {covered} | {executable} |")
+          overall_covered = data.get("coveredLines", 0)
+          overall_executable = data.get("executableLines", 0)
+          lines.append(f"| **Overall** | **{overall:.1f}%** | {overall_covered} | {overall_executable} |")
           summary = "\n".join(lines) + "\n"
           print(summary)
-          with open(r"${{ runner.temp }}/cov_summary.md", "w") as out:
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
               out.write(summary)
-          '
-          cat "${{ runner.temp }}/cov_summary.md" >> "$GITHUB_STEP_SUMMARY"
+          EOF
+          else
+            echo "TestResults.xcresult not found; skipping coverage summary."
+          fi
 
       - name: Upload xcresult artifact
-        if: always() && hashFiles('TestResults.xcresult') != ''
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: TestResults-xcresult
           path: TestResults.xcresult
+          if-no-files-found: ignore
           retention-days: 14
